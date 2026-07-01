@@ -160,13 +160,22 @@
         margin-bottom:4px;
       }
       #navbar #logo{
-        display:inline-block;
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
         background:#fff;
-        border-radius:16px;
-        padding:6px 10px;
+        border-radius:14px;
+        padding:6px 14px;
         box-shadow:0 4px 10px rgba(0,0,0,0.25);
         position:relative;
         z-index:2;
+      }
+      /* Le logo était étiré à toute la hauteur de sa boîte : on le plafonne pour qu'il reste net et proportionné */
+      #navbar #logo img{
+        max-height:56px;
+        width:auto;
+        height:auto;
+        display:block;
       }
       #navbar-titre{
         color:#fff;
@@ -273,6 +282,28 @@
         animation:shimmerBorder 5s linear infinite;
       }
       .carnival-feature img{ width:100%; display:block; }
+      /* Bannière du pavé "À la une" redessinée en CSS : remplace l'ancienne image-bouton de la plateforme */
+      .carnival-feature-banner{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        text-align:center;
+        gap:6px;
+        padding:34px 20px;
+        background:linear-gradient(135deg, var(--carnival-purple) 0%, var(--ocean-blue) 55%, var(--carnival-pink) 100%);
+        color:#fff;
+      }
+      .carnival-feature-banner .icon{ font-size:40px; }
+      .carnival-feature-banner .title{
+        font-family:'Baloo 2', cursive;
+        font-size:22px;
+        text-shadow:0 2px 4px rgba(0,0,0,0.25);
+      }
+      .carnival-feature-banner .subtitle{
+        font-size:13px;
+        opacity:.9;
+      }
       .carnival-feature .feature-badge{
         position:absolute;
         top:10px; left:10px;
@@ -313,6 +344,17 @@
         font-size:13px;
         color:var(--carnival-purple-dark);
         padding:6px 4px 10px;
+      }
+
+      /* Icônes de carte redessinées en CSS : remplacent les anciennes images-boutons
+         de la plateforme, trop grandes/mal proportionnées dans les petites cartes */
+      .carnival-card-icon{
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        height:92px;
+        font-size:38px;
+        background:linear-gradient(135deg, var(--ic1), var(--ic2));
       }
 
       /* ---------- POPUPS ---------- */
@@ -753,7 +795,13 @@
           <!-- Pavé Carnaval mis en avant -->
           <div class="carnival-feature mb-4">
             <span class="feature-badge">&#127917; À la une</span>
-            <a class="various" type="iframe" href="#dialog-content-carnaval"><img src="https://www.capfun.com/img/mini_site/carnaval_FR.png" class="img-responsive"></a>
+            <a class="various" type="iframe" href="#dialog-content-carnaval">
+              <span class="carnival-feature-banner">
+                <span class="icon" aria-hidden="true">&#127917;</span>
+                <span class="title">Semaine Carnaval</span>
+                <span class="subtitle">Cliquez pour découvrir le programme</span>
+              </span>
+            </a>
           </div>
 
           <div id="dialog-content-carnaval" class=" text-justify" style="display:none;max-width:500px;">
@@ -773,7 +821,7 @@
 
             <div class="col-4 mb-4">
               <a class="various carnival-card" type="iframe" href="#dialog-content-menage">
-                <img src="img/mini_site/menage_FR.png" class="img-responsive">
+                <span class="carnival-card-icon" style="--ic1:#00bfa5; --ic2:#0077b6;" aria-hidden="true">&#129529;</span>
                 <span class="carnival-card-label">Ménage</span>
               </a>
             </div>
@@ -789,21 +837,21 @@
 
             <div class="col-4 mb-4">
               <a class="variousPdfImg carnival-card" type="iframe" href="page/mini_site_pdf.php?pdf=https://news.franceloc.com/SatisafactionCamping/admin_v2/photos/../photos/monte_cristo_02072025-092407_infopratique_1.pdf">
-                <img src="img/mini_site/info_FR.png" class="img-responsive">
+                <span class="carnival-card-icon" style="--ic1:#ffcb05; --ic2:#ffb703;" aria-hidden="true">&#128203;</span>
                 <span class="carnival-card-label">Infos pratiques</span>
               </a>
             </div>
 
             <div class="col-4 mb-4">
               <a class="variousPdfImg carnival-card" type="iframe" href="page/mini_site_pdf.php?pdf=https://news.franceloc.com/SatisafactionCamping/admin_v2/photos/../photos/monte_cristo_26062025-104819_adresse_1.pdf">
-                <img src="img/mini_site/adresse_FR.png" class="img-responsive">
+                <span class="carnival-card-icon" style="--ic1:#ff2e8e; --ic2:#6a1b9a;" aria-hidden="true">&#128205;</span>
                 <span class="carnival-card-label">Adresse &amp; accès</span>
               </a>
             </div>
 
             <div class="col-4 mb-4">
               <a class="various carnival-card" type="iframe" href="#dialog-content-equipe">
-                <img src="img/mini_site/equipe_FR.png" class="img-responsive">
+                <span class="carnival-card-icon" style="--ic1:#6a1b9a; --ic2:#0077b6;" aria-hidden="true">&#128101;</span>
                 <span class="carnival-card-label">Notre équipe</span>
               </a>
             </div>
@@ -872,7 +920,7 @@
 
             <div class="col-4 mb-4">
               <a href="/mini_site-monte_cristo.html&onglet=ecoresponsable" class="carnival-card">
-                <img src="img/mini_site/ecoresponsable_FR.png" class="img-responsive">
+                <span class="carnival-card-icon" style="--ic1:#00bfa5; --ic2:#6a9c1f;" aria-hidden="true">&#127807;</span>
                 <span class="carnival-card-label">Éco-responsable</span>
               </a>
             </div>
