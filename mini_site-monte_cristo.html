@@ -5,6 +5,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, user-scalable=0" id="viewport-meta">
 
+    <!-- Base href en premier : toutes les ressources relatives (css/, img/, js/...) doivent
+         pointer vers le serveur de production, même si le fichier est ouvert en local -->
+    <base href="https://minisite.camping-vagues-oceanes.com/" />
+
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="css/vaguesoceanes.css?date=150023">
     <link rel="stylesheet" href="js/show-hide-content-expandable/jquery.expandable.css">
@@ -16,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <script src="//mozilla.github.io/pdf.js/build/pdf.js"></script>
+    <script src="https://mozilla.github.io/pdf.js/build/pdf.js"></script>
 
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>VAGUES OCEANES - mini_site</title>
@@ -43,7 +47,7 @@
     <link rel="alternate" href="https://www.camping-vagues-oceanes.co.uk/https://www.camping-vagues-oceanes.co.uk/" hreflang="en-gb" />
     <link rel="alternate" href="https://www.camping-vagues-oceanes.nl/https://www.camping-vagues-oceanes.nl/" hreflang="nl-nl" />
     <link rel="alternate" href="https://www.camping-vagues-oceanes.de/https://www.camping-vagues-oceanes.de/" hreflang="de-de" />
-    <base href="https://minisite.camping-vagues-oceanes.com/" /><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
       new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
       j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
