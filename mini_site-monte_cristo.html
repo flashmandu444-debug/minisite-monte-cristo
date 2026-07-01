@@ -359,9 +359,235 @@
         background:linear-gradient(90deg, var(--carnival-gold), var(--carnival-pink), var(--carnival-teal));
         margin:20px 0;
       }
+
+      /* ==========================================================
+         === CARNAVAL THEME ===
+         Décorations ajoutées à la demande : confettis, masques,
+         rubans, cadres dorés, fanions. Purement additif : n'écrase
+         aucune règle ci-dessus, ne modifie aucun texte.
+         ========================================================== */
+
+      :root{
+        --carnaval-or:#FFD700;
+        --carnaval-rouge:#CC0000;
+        --carnaval-violet:#6B2FA0;
+        --carnaval-blanc:#FFFAF0;
+      }
+
+      /* [CARNAVAL] coupe toutes les animations ajoutées si l'utilisateur préfère moins de mouvement */
+      @media (prefers-reduced-motion: reduce){
+        .carnaval-loading-confetti,
+        .carnaval-mask,
+        .carnaval-flag-icon,
+        .carnaval-footer-flags span,
+        hr.carnival-sep::after,
+        .carnaval-nav-stripe{
+          animation:none !important;
+        }
+      }
+
+      @keyframes carnavalConfettiRain{
+        0%{ transform:translateY(-10vh) rotate(0deg); opacity:0; }
+        8%{ opacity:1; }
+        85%{ opacity:1; }
+        100%{ transform:translateY(110vh) rotate(540deg); opacity:0; }
+      }
+      @keyframes carnavalFlagSway{
+        0%,100%{ transform:rotate(-8deg); }
+        50%{ transform:rotate(8deg); }
+      }
+      @keyframes carnavalMaskFloat{
+        0%,100%{ transform:translateY(0) rotate(-6deg); }
+        50%{ transform:translateY(-4px) rotate(6deg); }
+      }
+      @keyframes carnavalSparkle{
+        0%,100%{ opacity:.45; transform:translate(-50%,-50%) scale(1); }
+        50%{ opacity:1; transform:translate(-50%,-50%) scale(1.15); }
+      }
+
+      /* [CARNAVAL 1] HERO — pluie de confettis à l'ouverture de la page (~4s puis s'arrête, CSS pur) */
+      .carnaval-loading-confetti{
+        position:fixed;
+        inset:0;
+        pointer-events:none;
+        z-index:9999;
+        overflow:hidden;
+      }
+      .carnaval-loading-confetti span{
+        position:absolute;
+        top:-40px;
+        left:var(--cl);
+        width:8px;
+        height:14px;
+        background:var(--cc);
+        opacity:0;
+        border-radius:1px;
+        animation:carnavalConfettiRain var(--cdur, 3.2s) ease-in var(--cdel, 0s) 1 forwards;
+      }
+
+      /* [CARNAVAL 1bis] HERO — masques vénitiens de part et d'autre du titre principal */
+      .carnaval-mask{
+        display:inline-block;
+        font-size:20px;
+        vertical-align:middle;
+        animation:carnavalMaskFloat 3.4s ease-in-out infinite;
+      }
+      .carnaval-mask.left{ margin-right:6px; }
+      .carnaval-mask.right{ margin-left:6px; animation-delay:1.2s; }
+
+      /* [CARNAVAL 1ter] HERO — bordure décorative en losanges (or / rouge / violet) sous le bandeau */
+      .carnaval-diamond-border{
+        height:12px;
+        background:
+          repeating-linear-gradient(135deg,
+            var(--carnaval-or) 0 10px,
+            var(--carnaval-rouge) 10px 20px,
+            var(--carnaval-violet) 20px 30px);
+        background-size:42px 100%;
+        box-shadow:0 2px 6px rgba(0,0,0,.15) inset;
+      }
+
+      /* [CARNAVAL 2] NAVIGATION — fine bande festive rouge -> or -> violet -> rouge sous la navbar */
+      .carnaval-nav-stripe{
+        height:6px;
+        background:linear-gradient(90deg, var(--carnaval-rouge), var(--carnaval-or), var(--carnaval-violet), var(--carnaval-rouge));
+        background-size:200% 100%;
+        animation:gradientShift 6s linear infinite;
+      }
+
+      /* [CARNAVAL 2bis] NAVIGATION — fanion à côté du sélecteur de langue */
+      .carnaval-flag-icon{
+        display:inline-block;
+        margin-right:6px;
+        transform-origin:top center;
+        animation:carnavalFlagSway 2.4s ease-in-out infinite;
+      }
+
+      /* [CARNAVAL 3] SECTIONS — séparateurs étoiles/confettis sur les lignes existantes (hr.carnival-sep) */
+      hr.carnival-sep{ position:relative; overflow:visible; }
+      hr.carnival-sep::after{
+        content:"\2728 \1F38A \2728";
+        position:absolute;
+        top:50%;
+        left:50%;
+        transform:translate(-50%,-50%);
+        background:var(--carnival-cream);
+        padding:0 10px;
+        font-size:14px;
+        animation:carnavalSparkle 2.2s ease-in-out infinite;
+      }
+
+      /* [CARNAVAL 3bis] SECTIONS — petits rubans décoratifs autour du titre principal (::before/::after) */
+      .carnival-page-title .titre::before,
+      .carnival-page-title .titre::after{
+        content:"\2756";
+        display:inline-block;
+        color:var(--carnaval-or);
+        font-size:14px;
+        vertical-align:middle;
+        margin:0 8px;
+        opacity:.85;
+      }
+
+      /* [CARNAVAL 3ter] SECTIONS — coins dorés décoratifs encadrant la grille de cartes */
+      .carnival-grid{ position:relative; }
+      .carnival-grid::before, .carnival-grid::after{
+        content:"";
+        position:absolute;
+        width:18px;
+        height:18px;
+        border:3px solid var(--carnaval-or);
+        opacity:.6;
+        pointer-events:none;
+      }
+      .carnival-grid::before{ top:-10px; left:-2px; border-right:none; border-bottom:none; }
+      .carnival-grid::after{ bottom:-10px; right:-2px; border-left:none; border-top:none; }
+
+      /* [CARNAVAL 4] CARTES — ruban de coin façon carnaval (or/violet) en haut à gauche */
+      .carnival-card{ position:relative; }
+      .carnival-card::before{
+        content:"\1F3AD";
+        position:absolute;
+        top:9px;
+        left:-24px;
+        width:76px;
+        padding:2px 0;
+        background:linear-gradient(90deg, var(--carnaval-violet), var(--carnaval-or));
+        color:#fff;
+        font-size:11px;
+        text-align:center;
+        transform:rotate(-45deg);
+        box-shadow:0 2px 4px rgba(0,0,0,.25);
+        z-index:2;
+      }
+
+      /* [CARNAVAL 4bis] CARTES — motif festif discret (pois or/violet) en fond, très subtil */
+      .carnival-card::after{
+        content:"";
+        position:absolute;
+        inset:0;
+        background-image:
+          radial-gradient(circle, var(--carnaval-violet) 2px, transparent 2.5px),
+          radial-gradient(circle, var(--carnaval-or) 2px, transparent 2.5px);
+        background-size:24px 24px, 24px 24px;
+        background-position:0 0, 12px 12px;
+        opacity:.05;
+        pointer-events:none;
+      }
+
+      /* [CARNAVAL 5] FOOTER — cadre doré + rangée de fanions qui se balancent doucement */
+      .carnival-social{
+        border:2px solid var(--carnaval-or);
+      }
+      .carnaval-footer-flags{
+        display:flex;
+        justify-content:center;
+        gap:10px;
+        font-size:20px;
+        margin-bottom:10px;
+      }
+      .carnaval-footer-flags span{
+        display:inline-block;
+        transform-origin:top center;
+        animation:carnavalFlagSway 2.6s ease-in-out infinite;
+      }
+      .carnaval-footer-flags span:nth-child(2n){ animation-delay:.4s; }
+      .carnaval-footer-flags span:nth-child(3n){ animation-delay:.8s; }
+
+      /* [CARNAVAL 6] EFFETS GLOBAUX — hover festif doré sur les éléments cliquables (cartes, liens, sélecteur) */
+      .carnival-card:hover{
+        box-shadow:0 14px 22px rgba(2,48,71,0.25), 0 0 0 3px var(--carnaval-or);
+      }
+      .carnival-social a:hover{
+        color:var(--carnaval-or) !important;
+        text-decoration:underline;
+      }
+      #languageSwitcherMobile:hover,
+      #languageSwitcherMobile:focus{
+        box-shadow:0 0 0 3px rgba(255,215,0,.5);
+      }
     </style>
   </head>
   <body>
+
+    <!-- [CARNAVAL 6] Pluie de confettis plein écran à l'ouverture de la page (~4s, s'arrête seule, CSS pur) -->
+    <div class="carnaval-loading-confetti" aria-hidden="true">
+      <span style="--cl:2%;  --cc:var(--carnaval-or);     --cdur:3.0s; --cdel:.0s"></span>
+      <span style="--cl:8%;  --cc:var(--carnaval-rouge);  --cdur:3.4s; --cdel:.15s"></span>
+      <span style="--cl:14%; --cc:var(--carnaval-violet); --cdur:2.8s; --cdel:.3s"></span>
+      <span style="--cl:20%; --cc:var(--carnaval-or);     --cdur:3.6s; --cdel:.05s"></span>
+      <span style="--cl:27%; --cc:var(--carnaval-rouge);  --cdur:3.1s; --cdel:.4s"></span>
+      <span style="--cl:34%; --cc:var(--carnaval-violet); --cdur:3.3s; --cdel:.2s"></span>
+      <span style="--cl:41%; --cc:var(--carnaval-or);     --cdur:2.9s; --cdel:.5s"></span>
+      <span style="--cl:48%; --cc:var(--carnaval-rouge);  --cdur:3.5s; --cdel:.1s"></span>
+      <span style="--cl:55%; --cc:var(--carnaval-violet); --cdur:3.0s; --cdel:.35s"></span>
+      <span style="--cl:62%; --cc:var(--carnaval-or);     --cdur:3.2s; --cdel:.25s"></span>
+      <span style="--cl:69%; --cc:var(--carnaval-rouge);  --cdur:2.8s; --cdel:.45s"></span>
+      <span style="--cl:76%; --cc:var(--carnaval-violet); --cdur:3.4s; --cdel:.0s"></span>
+      <span style="--cl:83%; --cc:var(--carnaval-or);     --cdur:3.1s; --cdel:.3s"></span>
+      <span style="--cl:90%; --cc:var(--carnaval-rouge);  --cdur:3.6s; --cdel:.15s"></span>
+      <span style="--cl:96%; --cc:var(--carnaval-violet); --cdur:2.9s; --cdel:.4s"></span>
+    </div>
 
     <!--[if lt IE 7]>
       <p class="browsehappy">Vous utilisez un navigateur <strong>obsol&egrave;te</strong>. S'il vous pla&icirc;t <a href="http://browsehappy.com/">mettez &agrave; jour votre navigateur</a> pour am&eacute;liorer votre exp&eacute;rience sur ce site.</p>
@@ -400,9 +626,16 @@
       </svg>
     </div>
 
+    <!-- [CARNAVAL 1ter] Bordure décorative en losanges or/rouge/violet -->
+    <div class="carnaval-diamond-border" aria-hidden="true"></div>
+    <!-- [CARNAVAL 2] Fine bande festive sous la navigation -->
+    <div class="carnaval-nav-stripe" aria-hidden="true"></div>
+
     <div class="container-fluid marge-haute-diaporama" style="max-width: 480px;">
 
       <div class="d-block" style="height:20px; z-index:999">
+        <!-- [CARNAVAL 2bis] Fanion décoratif à côté du sélecteur de langue -->
+        <span class="carnaval-flag-icon" aria-hidden="true">&#127914;</span>
         <select id="languageSwitcherMobile" class="form-control form-control-sm d-inline-block w-auto float-right">
           <option value="FR">FR</option>
           <option value="EN">EN</option>
@@ -426,7 +659,8 @@
         <div class="col-sm-12">
 
           <div class="carnival-page-title">
-            <span class="titre" style="text-transform:uppercase"><b>Camping Monte Cristo</b></span>
+            <!-- [CARNAVAL 1bis] Masques vénitiens de part et d'autre du titre -->
+            <span class="carnaval-mask left" aria-hidden="true">&#127917;</span><span class="titre" style="text-transform:uppercase"><b>Camping Monte Cristo</b></span><span class="carnaval-mask right" aria-hidden="true">&#127917;</span>
             <div class="carnival-underline"></div>
           </div>
 
@@ -572,6 +806,10 @@
           <div class="row">
             <div class="col-12 mb-4">
               <div class="carnival-social">
+                <!-- [CARNAVAL 5] Rangée de fanions animés (balancement doux) -->
+                <div class="carnaval-footer-flags" aria-hidden="true">
+                  <span>&#127880;</span><span>&#127881;</span><span>&#127882;</span><span>&#127881;</span><span>&#127880;</span>
+                </div>
                 <i class="fab fa-facebook fa-lg"></i> <a href="https://www.facebook.com/p/Camping-Le-Monte-Cristo-100091387640676/" target="_blank">Facebook du Camping Monte Cristo</a>
                 <br>
                 <i class="fab fa-instagram fa-lg"></i> <a href="https://www.instagram.com/campingmontecristo/" target="_blank">Instagram du Camping Monte Cristo</a>
